@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Surprise Game</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: #1a1a1a;
+    font-family: Arial, sans-serif;
+    color: white;
+    margin: 0;
+  }
+
+  #game-container {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    border: 3px solid #fff;
+    background: #333;
+    display: grid;
+    grid-template-rows: repeat(20, 1fr);
+    grid-template-columns: repeat(20, 1fr);
+  }
+
+  .star {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: gold;
+    clip-path: polygon(
+      50% 0%, 61% 35%, 98% 35%, 
+      68% 57%, 79% 91%, 50% 70%, 
+      21% 91%, 32% 57%, 2% 35%, 
+      39% 35%
+    );
+  }
+
+  .goal {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff69b4;
+    border-radius: 50%;
+  }
+
+  #message {
+    margin-top: 20px;
+    text-align: center;
+    display: none;
+    font-size: 18px;
+    line-height: 1.4;
+    color: #ffd700;
+    font-family: 'Times New Roman', serif;
+  }
+</style>
+</head>
+<body>
+
+<h1>⭐ Star Surprise ⭐</h1>
+<div id="game-container">
+  <div class="star" id="star"></div>
+  <div class="goal" id="goal"></div>
+</div>
+
+<div id="message">
+𝑻𝒉𝒊𝒔 𝒊𝒔 𝒋𝒖𝒔𝒕 𝒂 𝒔𝒎𝒂𝒍𝒍 𝒓𝒆𝒎𝒊𝒏𝒅𝒆𝒓 𝒕𝒉𝒂𝒕 𝒆𝒗𝒆𝒏 𝒂𝒇𝒕𝒆𝒓 𝒉𝒆𝒂𝒗𝒚 𝒅𝒂𝒚𝒔,<br>
+𝒌𝒊𝒏𝒅𝒏𝒆𝒔𝒔 𝒔𝒕𝒊𝒍𝒍 𝒇𝒊𝒏𝒅𝒔 𝒊𝒕𝒔 𝒘𝒂𝒚,<br>
+𝒂𝒏𝒅 𝒃𝒆𝒕𝒕𝒆𝒓 𝒎𝒐𝒎𝒆𝒏𝒕𝒔 𝒂𝒓𝒆 𝒂𝒍𝒘𝒂𝒚𝒔 𝒄𝒍𝒐𝒔𝒆𝒓 𝒕𝒉𝒂𝒏 𝒕𝒉𝒆𝒚 𝒔𝒆𝒆𝒎.<br>
+𝑾𝒊𝒔𝒉𝒊𝒏𝒈 𝒚𝒐𝒖 𝒂 𝒚𝒆𝒂𝒓 𝒕𝒉𝒂𝒕 𝒇𝒆𝒆𝒍𝒔 𝒍𝒊𝒈𝒉𝒕𝒆𝒓,<br>
+𝒄𝒂𝒍𝒎𝒆𝒓,<br>
+𝒂𝒏𝒅 𝒌𝒊𝒏𝒅𝒆𝒓 𝒕𝒐 𝒚𝒐𝒖.
+</div>
+
+<script>
+const star = document.getElementById('star');
+const goal = document.getElementById('goal');
+const message = document.getElementById('message');
+const container = document.getElementById('game-container');
+
+const gridSize = 20;
+const step = container.clientWidth / gridSize;
+
+let starPos = { x: 0, y: 0 };
+let goalPos = { x: gridSize - 1, y: gridSize - 1 };
+
+// وضع النجمة والوجهة
+function updatePositions() {
+  star.style.left = starPos.x * step + 'px';
+  star.style.top = starPos.y * step + 'px';
+  goal.style.left = goalPos.x * step + 'px';
+  goal.style.top = goalPos.y * step + 'px';
+}
+
+updatePositions();
+
+// تحريك النجمة باستخدام الأسهم
+document.addEventListener('keydown', (e) => {
+  if (message.style.display === 'block') return; // لا تتحرك بعد الفوز
+
+  if (e.key === 'ArrowUp' && starPos.y > 0) starPos.y--;
+  if (e.key === 'ArrowDown' && starPos.y < gridSize -1) starPos.y++;
+  if (e.key === 'ArrowLeft' && starPos.x > 0) starPos.x--;
+  if (e.key === 'ArrowRight' && starPos.x < gridSize -1) starPos.x++;
+
+  updatePositions();
+
+  // التحقق إذا وصلت للوجهة
+  if (starPos.x === goalPos.x && starPos.y === goalPos.y) {
+    message.style.display = 'block';
+  }
+});
+</script>
+
+</body>
+</html>
